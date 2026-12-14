@@ -11,7 +11,7 @@ const initialState: IAppReducer = {
     isTablet: false,
     isDesktop: false,
   },
-  contactFormData: [],
+  contactFormData: {},
   bybitTokensData: {},
 };
 

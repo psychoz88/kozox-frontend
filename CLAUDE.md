@@ -35,10 +35,10 @@ Single slice `app` ([src/store/app/reducer.ts](src/store/app/reducer.ts)) stores
 The store is configured with a DI container passed as `thunk.extraArgument` (see [src/store/config.ts](src/store/config.ts)).
 
 ### Data / API layer
-`src/infrastructure/common/apiService.ts` — central Axios wrapper with `ApiType` enum (`Offers`, `Telegram`, `Bybit`) that selects the base URL. `GATEWAY_BASE()` in [src/infrastructure/common/config.service.ts](src/infrastructure/common/config.service.ts) reads from env vars.
+`src/infrastructure/common/apiService.ts` — central Axios wrapper with `ApiType` enum (`Offers`, `Internal`, `Bybit`) that selects the base URL. `GATEWAY_BASE()` in [src/infrastructure/common/config.service.ts](src/infrastructure/common/config.service.ts) reads from env vars.
 
 `src/infrastructure/repository/AppRepository.ts` — repository with two methods:
-- `sentContactFormToTelegramBot` — sends contact form data to multiple Telegram chat IDs.
+- `sendContactForm` — POSTs the contact form to `/api/contact`, the Vercel serverless function in [api/contact.js](api/contact.js) that forwards it to Telegram.
 - `getBybitTokens` — fetches Bybit linear perpetual instruments.
 
 The repository is injected into Redux thunks via `src/app/index.ts` → `apiContainerBuilder`.
@@ -60,3 +60,5 @@ The repository is injected into Redux thunks via `src/app/index.ts` → `apiCont
 
 ### Environment variables
 Prefixed with `REACT_APP_`. Key vars: `REACT_APP_ENV`, `REACT_APP_DEVELOPMENT_DOMAIN`, `REACT_APP_PROTOCOL`. See [.env.development](.env.development) for the full list.
+
+Server-side only (no `REACT_APP_` prefix, or they leak into the bundle): `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` (one id or several, comma-separated). See [.env.example](.env.example). `npm start` does not serve `/api`; use `vercel dev` to test the contact form locally.

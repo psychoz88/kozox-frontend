@@ -49,6 +49,15 @@ export const StyledLink = styled.a`
   color: ${maxGreenTextColor};
 `;
 
+// Off-screen rather than display: none, which some bots skip
+export const Honeypot = styled.div`
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+`;
+
 export const Wrapper = styled.div`
   text-align: center;
   text-align: -webkit-center;

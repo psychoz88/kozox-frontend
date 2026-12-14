@@ -6,7 +6,7 @@ import {GATEWAY_BASE} from './config.service';
 
 export enum ApiType {
   Offers,
-  Telegram,
+  Internal,
   Bybit,
 }
 
@@ -17,8 +17,8 @@ export const createBaseUrl = (type: ApiType, url: string): string => {
     case ApiType.Offers:
       baseURL = `${GATEWAY_BASE()}/offers/`;
       break;
-    case ApiType.Telegram:
-      baseURL = 'https://api.telegram.org/';
+    case ApiType.Internal:
+      baseURL = '/api/';
       break;
     case ApiType.Bybit:
       baseURL = 'https://api.bybit.com/';

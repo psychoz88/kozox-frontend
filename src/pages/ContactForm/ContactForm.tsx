@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import {Form} from 'react-final-form';
+import {Field, Form} from 'react-final-form';
 
 import Button from 'components/Button';
 import DirectlyOnEmail from './components/DirectlyOnEmail';
@@ -20,23 +20,14 @@ import {
   termsConditionsFieldRules,
 } from 'utils/finalFormFieldRules';
 
-import {Container, FormGroup, Wrapper} from './ContactForm.styles';
+import {Container, FormGroup, Honeypot, Wrapper} from './ContactForm.styles';
 import {TFormData} from 'types/main';
 
 const ContactForm = () => {
   const dispatch = useAppDispatch();
   const [isLoading, setLoading] = useState(false);
   const isMobile = useAppSelector(({app}) => app.deviceType.isMobile);
-  const contactFormData = useAppSelector(({app}) => app.contactFormData);
-
-  const status1 = useAppSelector(({app}) => app.contactFormData[0]?.ok);
-  const status2 = useAppSelector(({app}) => app.contactFormData[1]?.ok);
-  const status = status1 && status2;
-
-  const arrayOfErrors = contactFormData.map((item) => {
-    return item?.error;
-  });
-  const error = arrayOfErrors.includes(true);
+  const {ok: status, error} = useAppSelector(({app}) => app.contactFormData);
 
   const onSubmit = (formData: TFormData) => {
     setLoading(true);
@@ -45,7 +36,7 @@ const ContactForm = () => {
 
   const onSendAgain = () => {
     setLoading(false);
-    dispatch(setContactFormData([]));
+    dispatch(setContactFormData({}));
   };
 
   useEffect(() => {
@@ -81,6 +72,15 @@ const ContactForm = () => {
                 {({handleSubmit}) => {
                   return (
                     <form onSubmit={handleSubmit} noValidate>
+                      <Honeypot aria-hidden='true'>
+                        <Field
+                          name='website'
+                          component='input'
+                          type='text'
+                          tabIndex={-1}
+                          autoComplete='off'
+                        />
+                      </Honeypot>
                       <FormGroup columnNumber={1} gap={16}>
                         <FormItemInput
                           name='name'

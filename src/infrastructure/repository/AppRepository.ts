@@ -1,21 +1,20 @@
-import {BOT_TOKEN, CHAT_ID, CHAT_ID_J} from 'constants/telegramBot';
 import {ApiType, IApi} from 'infrastructure/common/apiService';
-
-const chatIds = [CHAT_ID, CHAT_ID_J]; // max 30 messages per second in Telegram
+import {TFormData} from 'types/main';
 
 const appRepository = (api: IApi) => ({
-  sentContactFormToTelegramBot: (data: any) =>
-    chatIds.map(
-      async (id) =>
-        await api
-          .get(
-            ApiType.Telegram,
-            `bot${BOT_TOKEN}/sendMessage?chat_id=${id}&text=Name%3A+${data.name}%2E+Email%3A+${data.email}%2E+Note%3A+${data.note}%2E`,
-          )
-          .catch(() => {
-            return {error: true};
-          }),
-    ),
+  sendContactForm: async ({name, email, note, website}: TFormData) => {
+    try {
+      const response = await api.add(ApiType.Internal, 'contact', {
+        name,
+        email,
+        note,
+        website,
+      });
+      return response?.ok ? {ok: true} : {error: true};
+    } catch {
+      return {error: true};
+    }
+  },
   getBybitTokens: async () => {
     try {
       return await api.get(

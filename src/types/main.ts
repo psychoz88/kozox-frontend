@@ -18,4 +18,5 @@ export type TFormData = {
   email: string;
   note: string;
   phone?: string;
+  website?: string; // honeypot, always empty for real users
 };
